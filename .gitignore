@@ -194,7 +194,9 @@ cython_debug/
 
 # KDE directory preferences
 .directory
-
+.DS_Store
+# Docker volumes
+postgres_data/
 # Linux trash folder which might appear on any partition or disk
 .Trash-*
 

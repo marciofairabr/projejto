@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Upload Documento</title>
+
+</head>
+
+<body>
+
+<h1>Enviar Documento</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+
+        Upload
+
+    </button>
+
+</form>
+
+</body>
+
+</html>

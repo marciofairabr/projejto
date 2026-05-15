@@ -25,7 +25,24 @@ SECRET_KEY = 'django-insecure-)0gn+@k&ys+sde&ewm9%6)^ky3t&y#8z1-dy&fbz1(!6+_bm&%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".ngrok-free.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.ngrok-free.app",
+    "http://*.ngrok-free.app",
+]
+#ALLOWED_HOSTS = os.getenv(
+#    "DJANGO_ALLOWED_HOSTS",
+#    "localhost"
+#).split(",")
+
+#CSRF_TRUSTED_ORIGINS = os.getenv(
+#    "CSRF_TRUSTED_ORIGINS",
+ #   "http://localhost,http://127.0.0.1"
+#).split(",")
 
 
 # Application definition
@@ -37,6 +54,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_extensions',
+    "uploads",
 ]
 
 MIDDLEWARE = [
@@ -54,7 +73,7 @@ ROOT_URLCONF = 'core.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -74,8 +93,12 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'meu_banco',
+        'USER': 'cpf_user',
+        'PASSWORD': 'pass123',
+        'HOST': 'db',
+        'PORT': '5432',
     }
 }
 
@@ -117,3 +140,6 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

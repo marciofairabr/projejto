@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Documentos</title>
+
+</head>
+
+<body>
+
+<h1>Lista de Uploads</h1>
+
+<a href="/uploads/upload/">
+
+    Novo Upload
+
+</a>
+
+<hr>
+
+{% for doc in documentos %}
+
+<div>
+
+    <h3>{{ doc.titulo }}</h3>
+
+    <a href="{{ doc.arquivo.url }}">
+
+        Download
+
+    </a>
+
+</div>
+
+<hr>
+
+{% empty %}
+
+<p>Nenhum documento enviado.</p>
+
+{% endfor %}
+
+</body>
+
+</html>

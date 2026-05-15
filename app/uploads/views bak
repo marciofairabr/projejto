@@ -1,0 +1,43 @@
+from django.shortcuts import render, redirect
+
+from .forms import DocumentoForm
+from .models import Documento
+
+def upload_documento(request):
+
+    if request.method == "POST":
+
+        form = DocumentoForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect("listar_documentos")
+
+    else:
+
+        form = DocumentoForm()
+
+    return render(
+        request,
+        "uploads/upload.html",
+        {
+            "form": form
+        }
+    )
+
+def listar_documentos(request):
+
+    documentos = Documento.objects.all().order_by("-criado_em")
+
+    return render(
+        request,
+        "uploads/listar.html",
+        {
+            "documentos": documentos
+        }
+    )
