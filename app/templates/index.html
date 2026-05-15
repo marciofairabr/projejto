@@ -1,0 +1,17 @@
+!DOCTYPE html
+html
+head
+    titleCadastro de CPFtitle
+head
+body
+    h1Cadastro de Pessoah1
+    form method=post
+        {% csrf_token %}
+        {{ form.as_p }}
+        button type=submitSalvarbutton
+    form
+    {% if success %}
+        p style=color green;CPF cadastrado com sucesso!p
+    {% endif %}
+body
+html

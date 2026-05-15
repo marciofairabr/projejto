@@ -1,0 +1,6 @@
+authtoken: 32Lvt2BA2aAdOySOR1WeeketvsQ_FwqqZqxKzwGFgyCb7xmB
+
+tunnels:
+  django:
+    proto: http
+    addr: nginx:80
